@@ -16,7 +16,28 @@
         ];
 */
 function validateMove(move, board) {
-    // Implement this at the end if you have time, otherwise you can help your teammates!
+    if (typeof move !== 'string' || !Array.isArray(board)) {
+        console.log('Try again...');
+        return false;
+    }
+
+    const parts = move.split(',');
+    if (parts.length !== 2) {
+        console.log('Try again...');
+        return false;
+    }
+
+    const row = Number(parts[0]);
+    const column = Number(parts[1]);
+
+    if (!Number.isInteger(row) || !Number.isInteger(column) ||
+        row < 1 || row > 3 || column < 1 || column > 3 ||
+        !Array.isArray(board[row - 1]) ||
+        board[row - 1][column - 1] !== '_') {
+        console.log('Try again...');
+        return false;
+    }
+
     return true;
 }
 
@@ -32,5 +53,14 @@ function validateMove(move, board) {
             - Return true
 */
 export function makeMove(board, move, player) {
-    return false;
+    if ((player !== 'X' && player !== 'O') || !validateMove(move, board)) {
+        return false;
+    }
+
+    const [row, column] = move.split(',').map(Number);
+    board[row - 1][column - 1] = player;
+
+    return true;
 }
+    
+
